@@ -160,12 +160,16 @@ hackertools(){
 {{- end }}
 
 # Just be a bit more polite to the shell
-# Stolen from someone on reddit
+# Stolen from someone on reddit and modified to add preview
 function pls(){
 	if [ "$#" -eq 0 ]; then # Check if no arguments are given
-		sudo $(fc -ln -1) # Execute previous command with sudo
+		local prev
+		prev=$(fc -ln -1)
+		prev="${prev#"${prev%%[![:space:]]*}"}" # Trim leading whitespace that fc -ln adds
+		echo "sudo $prev" # Show what's about to run
+		eval "sudo $prev" # Same as pressing ArrowUp and typing sudo in front
 	else
-		sudo $@ # Alias 'please' -> 'sudo' if arguments are given
+		sudo "$@" # Alias 'please' -> 'sudo' if arguments are given
 	fi
 }
 
