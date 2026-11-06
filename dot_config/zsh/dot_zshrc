@@ -153,10 +153,8 @@ setopt menu_complete
 # Options for completions
 # Tab opens completions menu
 zstyle ":completion:*" menu select
-# Include . and .. in completions menu
-zstyle ":completion:*" special-dirs true
-# Colorize completions menu
-zstyle ":completion:*" list-colors ${(s.:.)LS_COLORS} ma=0\;33
+# Colorize completions menu, highlighted entry is green
+zstyle ":completion:*" list-colors ${(s.:.)LS_COLORS} 'ma=0;32'
 
 # +---------+
 # | Aliases |
