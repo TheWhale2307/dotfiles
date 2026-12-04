@@ -1,4 +1,5 @@
-console_title_template = '{{ .Shell }} in {{ .Folder }}'
+# chezmoi:template:left-delimiter="<%" right-delimiter="%>"
+# change chezmoi's template delimiter because it would try and fail to interpret {{...}} which oh-my-posh uses as well
 version = 3
 final_space = true
 
@@ -7,6 +8,7 @@ final_space = true
   grey = 'brightblack'
   magenta = 'magenta'
   red = 'red'
+  host = '<% get .hostColors (lower .chezmoi.hostname) | default "blue" %>'
 
 [secondary_prompt]
   template = '>> '
@@ -28,14 +30,14 @@ final_space = true
   [[blocks.segments]]
     style = 'plain'
     template = '{{ .HostName }}: '
-    foreground = 'p:blue'
+    foreground = 'p:host'
     background = 'transparent'
     type = 'text'
 
   [[blocks.segments]]
     style = 'plain'
     template = '{{ .Path }}'
-    foreground = 'p:blue'
+    foreground = 'p:host'
     background = 'transparent'
     type = 'path'
 
