@@ -1,7 +1,7 @@
 # +-----------------+
 # | Zsh Main Config |
 # +-----------------+
-# Read third but only by interactive shells, after ~/.zshenv (and ~/.config/zsh/.zprofile)
+# Read third but only by interactive shells, after ~/.zshenv and ~/.config/zsh/.zprofile
 
 # +-----------------+
 # | Initializations |
@@ -179,7 +179,8 @@ alias help=run-help
 # Fancy tetris :)
 autoload -Uz tetriscurses
 # Less fancy tetris :(
-#autoload -Uz tetris
+# Started with "Alt+x tetris Enter"
+autoload -Uz tetris
 
 # +---------+
 # | Plugins |

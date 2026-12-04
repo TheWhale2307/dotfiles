@@ -2,6 +2,9 @@
 set -e
 
 {{ if (or (eq .chezmoi.osRelease.id "arch") (and (hasKey .chezmoi.osRelease "idLike") (eq .chezmoi.osRelease.idLike "arch"))) -}}
+# +------+
+# | Arch |
+# +------+
 echo "Installing required packages on Arch..."
 yay --needed --noconfirm -Sy {{ .packages.arch | join " " }}
 
@@ -22,6 +25,9 @@ if ! command -v terminal-parrot &> /dev/null; then
 	rm -rf /tmp/terminal-parrot.tar.gz /tmp/terminal-parrot
 fi
 {{ else if eq .chezmoi.osRelease.id "debian" -}}
+# +--------+
+# | Debian |
+# +--------+
 echo "Installing required packages on Debian..."
 sudo apt install -y {{ .packages.debian | join " " }}
 
@@ -37,6 +43,15 @@ if [ ! -d "/usr/share/nano-syntax-highlighting" ]; then
 	sudo find /tmp/nano-syntax-highlighting -name '*.nanorc' | xargs sudo install -D -m644 -t "/usr/share/nano-syntax-highlighting"
 	rm -rf /tmp/nano-syntax-highlighting
 fi
+{{ else if eq .chezmoi.osRelease.id "fedora" -}}
+# +--------+
+# | Fedora |
+# +--------+
+echo "Installing required packages on Fedora..."
+sudo dnf install -y {{ .packages.fedora.dnf | join " " }}
+
+sudo env "PATH=$PATH" cargo install --root /usr/local {{ .packages.fedora.cargo | join " " }}
+
 {{ else -}}
 echo "Could not identify distribution to install required packages. (install-packages.sh.toml)"
 {{ end -}}

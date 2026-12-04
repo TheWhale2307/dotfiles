@@ -67,12 +67,13 @@ cputest() {
 }
 
 fastfetch() {
-
 	{{ if (or (eq .chezmoi.osRelease.id "arch") (and (hasKey .chezmoi.osRelease "idLike") (eq .chezmoi.osRelease.idLike "arch"))) -}}
 	# Give a bit more weight to arch and the cool wolf from darkos
 	logos=("arch2" "arch2" "arch2" "darkos" "darkos" "darkos" "locos" "locos" "sulin" "sulin")
 	{{ else if eq .chezmoi.osRelease.id "debian" -}}
 	logos=("debian")
+	{{ else if eq .chezmoi.osRelease.id "fedora" -}}
+	logos=("fedora")
 	{{ end -}}
 
 	# Indexing works fine for most shells, including bash, zsh arrays start at 1 however
@@ -138,6 +139,9 @@ uu() {
 	printf "\n\033[53;4m--- APT ---\033[0m\n\n"
 	sudo apt update
 	sudo apt upgrade -y
+	{{ else if eq .chezmoi.osRelease.id "fedora" -}}
+	printf "\n\033[53;4m--- DNF ---\033[0m\n\n"
+	sudo dnf up
 	{{- end }}
 }
 
@@ -152,8 +156,6 @@ figlet() {
 
 # Dotfiles ohne HGich.T-Referenz sind keine richtigen dotfiles!
 hackertools(){
-	ensure_installed figlet no-more-secrets
-
 	# Pipe into filget to be able to use \n
 	echo -e "Hacker haben Hackertools!\n Schwarze Hackertools!\n Wir fahren die Brennstaebe hoch!" | command figlet -c -t | nms -a -f white
 }
@@ -217,35 +219,4 @@ q() {
 		# File exists, append the command to the file
 		echo "$cmd" >> "$file"
 	fi
-}
-
-# List downloaded LLMs on ollama and easily run one by prompting
-# Code is AI generated
-os() {
-	# Retrieve and save the output of "ollama list" in a variable
-	output=$(ollama list)
-
-	# Print the output with line numbers for each line except the header
-	echo "$output" | awk 'NR==1 {print; next} {print NR-1, $0}'
-
-	# Get the number of models (subtracting header line)
-	num_models=$(echo "$output" | wc -l)
-	num_models=$((num_models - 1))
-
-	# Prompt user for input and validate choice
-	while true; do
-		echo -n "\nEnter the number of the model you want to run (1-$num_models): "
-		read choice
-		if [[ "$choice" =~ ^[0-9]+$ ]] && (( choice >= 1 && choice <= num_models )); then
-			break
-		else
-			echo "Invalid choice. Please enter a number between 1 and $num_models."
-		fi
-	done
-
-	# Extract the name of the selected model based on user choice
-	model_name=$(echo "$output" | awk -v line=$((choice + 1)) 'NR == line {print $1}')
-
-	# Run the chosen model using "ollama run <model_name>"
-	ollama run "$model_name"
 }
