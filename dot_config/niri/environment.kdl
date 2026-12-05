@@ -3,6 +3,10 @@
 // +-------------+
 
 environment{
+    // +---------+
+    // | Wayland |
+    // +---------+
+
     // Prefer Wayland for toolkit-based applications ...
     QT_QPA_PLATFORM "wayland;xcb"
     GDK_BACKEND "wayland,x11"
@@ -14,6 +18,10 @@ environment{
     // Mozilla applications (Firefox, Thunderbird) use wayland by default by now but this can't hurt
     MOZ_ENABLE_WAYLAND "1"
 
+    // +-----+
+    // | XDG |
+    // +-----+
+    
     XDG_CURRENT_DESKTOP "niri"
     XDG_SESSION_TYPE "wayland"
     XDG_SESSION_DESKTOP "niri"
