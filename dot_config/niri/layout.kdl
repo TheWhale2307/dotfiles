@@ -23,8 +23,8 @@ layout {
     }
 
     // Default width of new windows.
-    default-column-width { proportion 0.5; }
     // If you leave the brackets empty, the windows themselves will decide their initial width.
+    default-column-width { }
 
     background-color "#3B4252" // Nord1
 
@@ -34,6 +34,7 @@ layout {
 
     // You can also add a border. It's similar to the focus ring, but always visible.
     border {
+        on
         width 4
         active-color "#5E81AC" //Nord10
         inactive-color "#434C5E" //Nord2
