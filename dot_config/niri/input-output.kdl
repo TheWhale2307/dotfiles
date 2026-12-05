@@ -1,0 +1,61 @@
+// +-------+
+// | Input |
+// +-------+
+
+input {
+    keyboard {
+        xkb {
+            layout "de"
+        }
+        repeat-delay 250
+        repeat-rate 30
+        // Enable NumLock per default
+        numlock
+    }
+
+    touchpad {
+        tap
+        // Disable touchpad while typing
+        dwt
+        // Click and drag
+        drag true
+        natural-scroll
+        accel-speed 0.7
+        // not so fast, young man!
+        scroll-factor 0.25
+        // Disable pointer acceleration
+        accel-profile "flat"
+        scroll-method "two-finger"
+        //disabled-on-external-mouse
+    }
+
+    mouse {
+        accel-speed -0.3
+        accel-profile "flat"
+    }
+
+    // Try this, maybe disable https://yalter.github.io/niri/Configuration%3A-Input.html#workspace-auto-back-and-forth
+    workspace-auto-back-and-forth
+}
+
+// +--------+
+// | Output |
+// +--------+
+
+output "eDP-1" {
+    mode "1920x1080@59.977"
+    variable-refresh-rate on-demand=true
+}
+
+/- output "DP-1" {
+    mode "1920x1080@143.855"
+    position x=0 y=0
+    variable-refresh-rate on-demand=true
+    focus-at-startup
+}
+
+/- output "DP-2" {
+    mode "1920x1080@143.855"
+    position x=1920 y=0
+    variable-refresh-rate on-demand=true
+}

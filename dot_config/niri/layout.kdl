@@ -1,0 +1,57 @@
+// +--------+
+// | Layout |
+// +--------+
+
+layout {
+    gaps 4
+    center-focused-column "never"
+    //always-center-single-column
+    empty-workspace-above-first
+
+    // Widths that "switch-preset-column-width" (Mod+R) toggles between.
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    // Heights that "switch-preset-window-height" (Mod+Shift+R) toggles between.
+    preset-window-heights {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    // Default width of new windows.
+    default-column-width { proportion 0.5; }
+    // If you leave the brackets empty, the windows themselves will decide their initial width.
+
+    background-color "#3B4252" // Nord1
+
+    focus-ring {
+        off
+    }
+
+    // You can also add a border. It's similar to the focus ring, but always visible.
+    border {
+        width 4
+        active-color "#5E81AC" //Nord10
+        inactive-color "#434C5E" //Nord2
+        urgent-color "#BF616A" //Nord11
+    }
+
+    shadow {
+        on
+        softness 100
+        spread 5
+        offset x=20 y=20
+        color "#000000b6"
+    }
+
+    struts {
+        left 4
+        right 4
+        top 4
+        bottom 4
+    }
+}

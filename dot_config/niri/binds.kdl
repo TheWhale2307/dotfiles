@@ -1,0 +1,144 @@
+// +----------+
+// | Keybinds |
+// +----------+
+
+binds {
+    // Use a program like wev to find an XKB name for a particular key.
+    // Omen Key: XF86Launch2
+    // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
+    // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
+    // For example, this is a standard bind to toggle the screen reader (orca).
+    //Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
+    // Example volume keys mappings for PipeWire & WirePlumber.
+    // The allow-when-locked=true property makes them work even when the session is locked.
+    // Using spawn-sh allows to pass multiple arguments together with the command.
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+
+    // Example brightness key mappings for brightnessctl.
+    // You can use regular spawn with multiple arguments too (to avoid going through "sh"),
+    // but you need to manually put each argument in separate "" quotes.
+    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+
+    // Mod-Shift-ß, which is Mod-?. Shows a list of important hotkeys.
+    Mod+Shift+Ssharp { show-hotkey-overlay; }
+
+    // Binds for running programs
+    Mod+T hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
+    Mod+E hotkey-overlay-title="Open File Manager: dolphin" { spawn "dolphin"; }
+    Mod+Space hotkey-overlay-title="Run an Application: wofi" { spawn "wofi" "--show" "drun"; }
+    // Loop through all browser evironment and launch the first one that is installed
+    Mod+B { spawn-sh r#"for b in "$BROWSER" "$BROWSER2"; do command -v "$b" >/home/felix/test && exec "$b"; done "#; }
+    Mod+C { spawn "qalculate-gtk"; }
+
+    // Open/close the Overview: a zoomed-out view of workspaces and windows.
+    // You can also do a four-finger swipe up on a touchpad.
+    Mod+O repeat=false { toggle-overview; }
+    Mod+Q repeat=false { close-window; }
+
+    // Normal navigation
+    Mod+Left                { focus-column-or-monitor-left; }
+    Mod+Down                { focus-window-or-workspace-down; }
+    Mod+Up                  { focus-window-or-workspace-up; }
+    Mod+Right               { focus-column-or-monitor-right; }
+    Mod+Page_Down           { focus-workspace-down; }
+    Mod+Page_Up             { focus-workspace-up; }
+
+    // Shift to move stuff around
+    Mod+Shift+Left          { move-column-left-or-to-monitor-left; }
+    Mod+Shift+Down          { move-window-down-or-to-workspace-down; }
+    Mod+Shift+Up            { move-window-up-or-to-workspace-up; }
+    Mod+Shift+Right         { move-column-right-or-to-monitor-right; }
+    Mod+Shift+Page_Down     { move-column-to-workspace-down; }
+    Mod+Shift+Page_Up       { move-column-to-workspace-up; }
+
+    // Add Ctrl to move workspaces
+    Mod+Ctrl+Shift+Left     { move-workspace-to-monitor-left; }
+    Mod+Ctrl+Shift+Down     { move-workspace-down; }
+    Mod+Ctrl+Shift+Up       { move-workspace-up; }
+    Mod+Ctrl+Shift+Right    { move-workspace-to-monitor-right; }
+
+    // Alt for alternative moving
+    Mod+Alt+Left            { consume-or-expel-window-left; }
+    Mod+Alt+Right           { consume-or-expel-window-right; }
+
+    Mod+Home                { focus-column-first; }
+    Mod+End                 { focus-column-last; }
+    Mod+Shift+Home          { move-column-to-first; }
+    Mod+Shift+End           { move-column-to-last; }
+
+    Mod+WheelScrollDown         cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp           cooldown-ms=150 { focus-workspace-up; }
+    Mod+Shift+WheelScrollDown                   { focus-column-right; }
+    Mod+Shift+WheelScrollUp                     { focus-column-left; }
+
+    Mod+1       repeat=false { focus-workspace 1; }
+    Mod+2       repeat=false { focus-workspace 2; }
+    Mod+3       repeat=false { focus-workspace 3; }
+    Mod+4       repeat=false { focus-workspace 4; }
+    Mod+5       repeat=false { focus-workspace 5; }
+    Mod+6       repeat=false { focus-workspace 6; }
+    Mod+7       repeat=false { focus-workspace 7; }
+    Mod+8       repeat=false { focus-workspace 8; }
+    Mod+9       repeat=false { focus-workspace 9; }
+    Mod+Shift+1 repeat=false { move-column-to-workspace 1; }
+    Mod+Shift+2 repeat=false { move-column-to-workspace 2; }
+    Mod+Shift+3 repeat=false { move-column-to-workspace 3; }
+    Mod+Shift+4 repeat=false { move-column-to-workspace 4; }
+    Mod+Shift+5 repeat=false { move-column-to-workspace 5; }
+    Mod+Shift+6 repeat=false { move-column-to-workspace 6; }
+    Mod+Shift+7 repeat=false { move-column-to-workspace 7; }
+    Mod+Shift+8 repeat=false { move-column-to-workspace 8; }
+    Mod+Shift+9 repeat=false { move-column-to-workspace 9; }
+
+    Mod+R       repeat=false { switch-preset-column-width; }
+    Mod+Shift+R repeat=false { switch-preset-window-height; }
+    Mod+Ctrl+R  repeat=false { reset-window-height; }
+    Mod+F       repeat=false { maximize-column; }
+    Mod+Shift+F repeat=false { fullscreen-window; }
+    // Makes the column "fill the rest of the space".
+    Mod+Ctrl+F  repeat=false { expand-column-to-available-width; }
+
+    Mod+Shift+C repeat=false { center-column; }
+    // Center all fully visible columns on screen.
+    Mod+Ctrl+C  repeat=false { center-visible-columns; }
+
+    // Finer width and height adjustments.
+    Mod+Minus       { set-column-width "-10%"; }
+    Mod+Plus        { set-column-width "+10%"; }
+    Mod+Shift+Minus { set-window-height "-10%"; }
+    Mod+Shift+Plus  { set-window-height "+10%"; }
+
+    // Move the focused window between floating and tiling layout.
+    Mod+V       { toggle-window-floating; }
+    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+
+    // Toggle tabbed column display mode.
+    // Windows in this column will appear as vertical tabs, rather than stacked on top of each other.
+    Mod+W { toggle-column-tabbed-display; }
+
+    Mod+S       { screenshot; }
+    Mod+Shift+S { screenshot-window; }
+    Mod+Ctrl+S  { screenshot-screen; }
+
+    // Applications such as remote-desktop clients and software KVM switches may
+    // request that niri stops processing the keyboard shortcuts defined here
+    // so they may, for example, forward the key presses as-is to a remote machine.
+    // It's a good idea to bind an escape hatch to toggle the inhibitor,
+    // so a buggy application can't hold your session hostage.
+    //
+    // The allow-inhibiting=false property can be applied to other binds as well,
+    // which ensures niri always processes them, even when an inhibitor is active.
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+
+    // The quit action will show a confirmation dialog to avoid accidental exits.
+    Mod+Shift+E     { quit; }
+    Ctrl+Alt+Delete { quit; }
+
+    // Powers off the monitors. To turn them back on, do any input like
+    // moving the mouse or pressing any other key.
+    Mod+Shift+P { power-off-monitors; }
+}

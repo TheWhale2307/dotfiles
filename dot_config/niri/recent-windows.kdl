@@ -1,0 +1,28 @@
+// +----------------+
+// | Recent Windows |
+// +----------------+
+
+recent-windows {
+    debounce-ms 750
+    open-delay-ms 150
+
+    highlight {
+        active-color "#5E81AC" //Nord10
+        urgent-color "#BF616A" //Nord11
+        padding 15
+        corner-radius 15
+    }
+
+    previews {
+        max-height 480
+        max-scale 0.5
+    }
+
+    binds {
+        Alt+Tab                     { next-window; }
+        Alt+Shift+Tab               { previous-window; }
+        // Alt+^
+        Alt+dead_circumflex         { next-window     filter="app-id"; }
+        Alt+Shift+dead_circumflex   { previous-window filter="app-id"; }
+    }
+}

@@ -1,0 +1,27 @@
+// +---------------+
+// | Miscellaneous |
+// +---------------+
+
+prefer-no-csd
+
+// The path is formatted with strftime(3) to give you the screenshot date and time.
+screenshot-path "~/Pictures/Screenshots/Screenshot_%Y-%m-%d_%H-%M-%S.png"
+
+cursor{
+    //TODO
+}
+
+overview {
+    backdrop-color "#2E3440" //Nord0
+    workspace-shadow {
+        softness 100
+        spread 5
+        offset x=20 y=20
+        color "#000000b6"
+    }
+}
+
+hotkey-overlay {
+    skip-at-startup
+    hide-not-bound
+}

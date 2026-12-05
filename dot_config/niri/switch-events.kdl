@@ -1,0 +1,7 @@
+// +---------------+
+// | Switch Events |
+// +---------------+
+
+// Do nothing special when the lid of a laptop is closed or opened
+switch-events {
+}

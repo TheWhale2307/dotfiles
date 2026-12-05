@@ -1,0 +1,10 @@
+// +----------+
+// | Gestures |
+// +----------+
+
+// No.
+gestures {
+    hot-corners {
+        off
+    }
+}
