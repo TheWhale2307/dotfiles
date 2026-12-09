@@ -2,7 +2,7 @@
 set -euo pipefail
 
 TARGET="{{ .chezmoi.destDir }}/.ssh/authorized_keys"
-SOURCE="{{ .chezmoi.sourceDir }}/dot_ssh/authorized-keys-content.age"
+SOURCE="{{ .chezmoi.sourceDir }}/dot_ssh/content-authorized_keys.age"
 
 # Decrypt to a temp file
 TMPFILE=$(mktemp)
