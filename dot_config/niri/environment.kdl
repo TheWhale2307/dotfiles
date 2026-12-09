@@ -22,11 +22,7 @@ environment{
     // | XDG |
     // +-----+
     
-    // Follow XDG base dir specification
-    XDG_CONFIG_HOME "$HOME/.config"
-    XDG_DATA_HOME "$HOME/.local/share"
-    XDG_CACHE_HOME "$HOME/.cache"
-
+    //XDG_..._HOME are set in ~/.zshenv and imported from the zsh loginshell by niri-session
     XDG_CURRENT_DESKTOP "niri"
     XDG_SESSION_TYPE "wayland"
     XDG_SESSION_DESKTOP "niri"
