@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Re-run when autoaspm.py changes:
+# autoaspm.py: {{ include (joinPath .chezmoi.sourceDir "Scripts/Root/autoaspm.py") | sha256sum }}
+
+src="{{ .chezmoi.sourceDir }}/Scripts/Root/autoaspm.py"
+
+echo "[chezmoi] Installing autoaspm.py and powertop service..."
+
+sudo install -Dm755 -o root -g root "$src" /usr/local/bin/autoaspm.py
+
+sudo tee /etc/systemd/system/power-tuning.service >/dev/null <<'EOF'
+[Unit]
+Description=PCIe ASPM and powertop auto-tune
+After=multi-user.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 /usr/local/bin/autoaspm.py
+ExecStart=/usr/bin/powertop --auto-tune
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+sudo systemctl daemon-reload
+sudo systemctl enable power-tuning.service

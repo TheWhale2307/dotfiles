@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -eu
+
+key="$HOME/.ssh/chezmoi-key.txt"
+
+echo "[chezmoi] Decrypting chezmoi decryption key..."
+
+if [ ! -f "$key" ]; then
+    install -d -m 700 "$HOME/.ssh"
+    (
+        umask 077
+        chezmoi age decrypt --output "$key" \
+            --passphrase "{{ .chezmoi.sourceDir }}/dot_ssh/chezmoi-key.txt.age"
+    )
+fi

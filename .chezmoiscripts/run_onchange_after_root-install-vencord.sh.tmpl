@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Re-run when the Vencord folder changes:
+{{- range glob (joinPath .chezmoi.sourceDir "Scripts/Root/Vencord/*") }}
+# {{ base . }}: {{ include . | sha256sum }}
+{{- end }}
+
+src="{{ .chezmoi.sourceDir }}/Scripts/Root/Vencord"
+
+echo "[chezmoi] Installing Vencord pacman hook..."
+
+sudo mkdir -p /usr/local/bin/Vencord
+sudo cp -rT "$src" /usr/local/bin/Vencord
+sudo chown -R root:root /usr/local/bin/Vencord
+sudo chmod 755 /usr/local/bin/Vencord/vencord.sh
+
+sudo mkdir -p /etc/pacman.d/hooks
+sudo tee /etc/pacman.d/hooks/vencord.hook >/dev/null <<'EOF'
+[Trigger]
+Operation = Upgrade
+Type = Package
+Target = discord
+
+[Action]
+Description = Running Vencord installer after Discord update
+When = PostTransaction
+Exec = /usr/local/bin/Vencord/vencord.sh
+EOF

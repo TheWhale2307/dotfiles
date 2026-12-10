@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Re-run when the content of content-authorized_keys.age changes:
+# {{ include (joinPath .chezmoi.sourceDir "dot_ssh/content-authorized_keys.age") | sha256sum}}
+
+echo "[chezmoi] Installing authorized_keys file..."
+
+SOURCE="{{ .chezmoi.sourceDir }}/dot_ssh/content-authorized_keys.age"
+TARGET="{{ .chezmoi.destDir }}/.ssh/authorized_keys"
+
+TMPFILE=$(mktemp)
+trap 'rm -f "$TMPFILE"' EXIT
+
+mkdir -p "$(dirname "$TARGET")"
+
+chezmoi decrypt --output "$TMPFILE" "$SOURCE"
+
+# Overwrite authorized_keys
+cp "$TMPFILE" "$TARGET"
+chmod 600 "$TARGET"
