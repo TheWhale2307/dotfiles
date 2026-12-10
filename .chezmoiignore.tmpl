@@ -1,7 +1,5 @@
 .ssh/chezmoi-key.txt.age
 .ssh/content-authorized_keys.age
-{{ if eq .chezmoi.osRelease.id "debian" -}}
-Scripts/Vencord
-{{ else if eq .chezmoi.osRelease.id "fedora" -}}
-Scripts/Vencord
+{{ if eq .chezmoi.osRelease.id "fedora" -}}
+Scripts/Root
 {{ end -}}

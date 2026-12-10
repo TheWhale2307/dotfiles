@@ -1,11 +1,11 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -e
 
 {{ if (or (eq .chezmoi.osRelease.id "arch") (and (hasKey .chezmoi.osRelease "idLike") (eq .chezmoi.osRelease.idLike "arch"))) -}}
 # +------+
 # | Arch |
 # +------+
-echo "Installing required packages on Arch..."
+echo "[chezmoi] Installing required packages on Arch..."
 yay --needed --noconfirm -Sy {{ .packages.arch | join " " }}
 
 if ! command -v nms &> /dev/null; then
@@ -24,30 +24,11 @@ if ! command -v terminal-parrot &> /dev/null; then
 	sudo cp /tmp/terminal-parrot /bin/terminal-parrot
 	rm -rf /tmp/terminal-parrot.tar.gz /tmp/terminal-parrot
 fi
-{{ else if eq .chezmoi.osRelease.id "debian" -}}
-# +--------+
-# | Debian |
-# +--------+
-echo "Installing required packages on Debian..."
-sudo apt install -y {{ .packages.debian | join " " }}
-
-if ! command -v oh-my-posh &> /dev/null; then
-	echo "Installing Oh My Posh..."
-	curl -s https://ohmyposh.dev/install.sh | sudo bash -s -- -d /bin
-fi
-
-if [ ! -d "/usr/share/nano-syntax-highlighting" ]; then
-	echo "Installing nano syntax highlighting"
-	git clone --depth=1 "https://github.com/galenguyer/nano-syntax-highlighting" /tmp/nano-syntax-highlighting
-	sudo mkdir -p "/usr/share/nano-syntax-highlighting"
-	sudo find /tmp/nano-syntax-highlighting -name '*.nanorc' | xargs sudo install -D -m644 -t "/usr/share/nano-syntax-highlighting"
-	rm -rf /tmp/nano-syntax-highlighting
-fi
 {{ else if eq .chezmoi.osRelease.id "fedora" -}}
 # +--------+
 # | Fedora |
 # +--------+
-echo "Installing required packages on Fedora..."
+echo "[chezmoi] Installing required packages on Fedora..."
 sudo dnf install -y {{ .packages.fedora.dnf | join " " }}
 
 sudo env "PATH=$PATH" cargo install --root /usr/local {{ .packages.fedora.cargo | join " " }}

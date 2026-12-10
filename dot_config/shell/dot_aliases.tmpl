@@ -19,12 +19,7 @@ alias lah='eza -lAhgF auto'
 #alias ls='ls -F --color=auto'
 #alias la='ls -AF --color=auto'
 #alias lah='ls -lAhF --color=auto'
-{{ if (or (eq .chezmoi.osRelease.id "arch") (and (hasKey .chezmoi.osRelease "idLike") (eq .chezmoi.osRelease.idLike "arch"))) -}}
 alias cat='bat'
-{{ else if eq .chezmoi.osRelease.id "debian" -}}
-alias cat='batcat'
-alias bat='batcat'
-{{ end -}}
 # Make ripgrep case insensitive by default, use -s to override this
 # Also include hidden files by default
 alias grep='rg -.i'
@@ -70,8 +65,6 @@ fastfetch() {
 	{{ if (or (eq .chezmoi.osRelease.id "arch") (and (hasKey .chezmoi.osRelease "idLike") (eq .chezmoi.osRelease.idLike "arch"))) -}}
 	# Give a bit more weight to arch and the cool wolf from darkos
 	logos=("arch2" "arch2" "arch2" "darkos" "darkos" "darkos" "locos" "locos" "sulin" "sulin")
-	{{ else if eq .chezmoi.osRelease.id "debian" -}}
-	logos=("debian")
 	{{ else if eq .chezmoi.osRelease.id "fedora" -}}
 	logos=("fedora")
 	{{ end -}}
@@ -135,10 +128,6 @@ uu() {
 		printf "\n\033[53;4m--- Flatpak ---\033[0m\n\n"
 		flatpak update -y
 	fi
-	{{ else if eq .chezmoi.osRelease.id "debian" -}}
-	printf "\n\033[53;4m--- APT ---\033[0m\n\n"
-	sudo apt update
-	sudo apt upgrade -y
 	{{ else if eq .chezmoi.osRelease.id "fedora" -}}
 	printf "\n\033[53;4m--- DNF ---\033[0m\n\n"
 	sudo dnf up
