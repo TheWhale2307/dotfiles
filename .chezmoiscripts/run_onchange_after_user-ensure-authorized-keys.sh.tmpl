@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Re-run when the content of content-authorized_keys.age changes:
-# {{ include (joinPath .chezmoi.sourceDir "dot_ssh/content-authorized_keys.age") | sha256sum}}
+# Re-run when the content of authorized_keys.age changes:
+# {{ include (joinPath .chezmoi.sourceDir "dot_ssh/encrypted_private_empty_authorized_keys.age") | sha256sum}}
 
 echo "[chezmoi] Installing authorized_keys file..."
 
-SOURCE="{{ .chezmoi.sourceDir }}/dot_ssh/content-authorized_keys.age"
+SOURCE="{{ .chezmoi.sourceDir }}/dot_ssh/encrypted_private_empty_authorized_keys.age"
 TARGET="{{ .chezmoi.destDir }}/.ssh/authorized_keys"
 
 TMPFILE=$(mktemp)
