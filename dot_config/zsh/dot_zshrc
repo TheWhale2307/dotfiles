@@ -52,49 +52,129 @@ bindkey '^H' backward-kill-word # Crtl+Backspace
 bindkey '^[[3;5~' kill-word		# Crtl+Del
 bindkey '^[[3~' delete-char		# Del
 
+# Ctrl+Space: start a selection, or cancel it if one is already active
+# Code is AI generated
+toggle-region() {
+	if (( REGION_ACTIVE )); then
+		zle deactivate-region
+	else
+		zle set-mark-command
+	fi
+}
+zle -N toggle-region
+bindkey '^@' toggle-region # Ctrl+Space
+
 # Custom widget to cycle through capitalize/uppercase/lowercase
+# Works on the active region if there is one, otherwise on the word at the cursor
 # Code is AI generated, then modified to get the desired behavior
 toggle-case-word() {
-	# Save cursor position
-	local pos=$CURSOR
+	local pos=$CURSOR start end word new_word cursor_right
 
-	# If cursor is between two spaces, do nothing
-	if [[ ${BUFFER[pos]} == " " && ${BUFFER[pos+1]} == " " ]]; then
+	if (( REGION_ACTIVE )); then
+		cursor_right=$(( CURSOR > MARK ))	# Remember which end the cursor is on
+		start=$(( MARK < CURSOR ? MARK : CURSOR ))
+		end=$(( MARK < CURSOR ? CURSOR : MARK ))
+	else
+		# If cursor is between two spaces, do nothing
+		if [[ ${BUFFER[pos]} == " " && ${BUFFER[pos+1]} == " " ]]; then
+			return
+		fi
+
+		# Move to end of current word
+		zle forward-word
+		end=$CURSOR
+
+		# Move to beginning of current word
+		zle backward-word
+		start=$CURSOR
+	fi
+
+	# Extract the text
+	word=${BUFFER[start+1,end]}
+
+	# Nothing to do (empty selection)
+	if [[ -z $word ]]; then
+		CURSOR=$pos
 		return
 	fi
 
-	# Move to end of current word
-	zle forward-word
-	local word_end=$CURSOR
-
-	# Move to beginning of current word
-	zle backward-word
-	local word_start=$CURSOR
-
-	# Extract the word
-	local word=${BUFFER[word_start+1,word_end]}
-
 	# Determine new case based on current state
-	local new_word
 	if [[ $word == ${(L)word} ]]; then
-		# If word is all lowercase, capitalize first letter
+		# If all lowercase, capitalize first letter
 		new_word=${(U)${word:0:1}}${(L)${word:1}}
 	elif [[ $word == ${(U)word} ]]; then
-		# If word is all uppercase, make lowercase
+		# If all uppercase, make lowercase
 		new_word=${(L)word}
 	else
-		# If word is mixed/capitalized, make uppercase
+		# If mixed/capitalized, make uppercase
 		new_word=${(U)word}
 	fi
 
-	# Replace the word in buffer
-	BUFFER[word_start+1,word_end]=$new_word
+	# Replace the text in buffer
+	BUFFER="${BUFFER[1,start]}${new_word}${BUFFER[end+1,-1]}"
 
-	# Restore cursor position
-	CURSOR=$pos
+	if (( REGION_ACTIVE )); then
+		# Keep the result selected, with the cursor on the same side as before
+		if (( cursor_right )); then
+			MARK=$start
+			CURSOR=$(( start + ${#new_word} ))
+		else
+			CURSOR=$start
+			MARK=$(( start + ${#new_word} ))
+		fi
+	else
+		# Restore cursor position
+		CURSOR=$pos
+	fi
 }
 zle -N toggle-case-word
-bindkey '^[c' toggle-case-word
+bindkey '^[c' toggle-case-word # Alt+C
+
+# Run the selected region (or everything right of the cursor if there is none)
+# and replace it with the command's output
+# Code is AI generated
+run-and-replace() {
+	local start end cmd out
+	if (( REGION_ACTIVE )); then
+		start=$(( MARK < CURSOR ? MARK : CURSOR ))
+		end=$(( MARK < CURSOR ? CURSOR : MARK ))
+	else
+		start=$CURSOR
+		end=${#BUFFER}
+	fi
+	cmd=${BUFFER[start+1,end]}
+
+	# Nothing to run (empty or only whitespace)
+	[[ -z ${cmd//[[:space:]]/} ]] && return
+
+	# On failure leave the buffer untouched and show the error below the prompt
+	# </dev/null so commands waiting for stdin can't hang the shell
+	out=$(eval "$cmd" </dev/null 2>&1) || { zle -M "Failed: $out"; return 1 }
+
+	BUFFER="${BUFFER[1,start]}${out}${BUFFER[end+1,-1]}"
+	CURSOR=$(( start + ${#out} )) # Cursor right after the inserted output
+	REGION_ACTIVE=0
+}
+zle -N run-and-replace
+bindkey '^B^R' run-and-replace # Ctrl+B, Ctrl+R (R for "Run")
+
+# Insert $() and place cursor between the parentheses
+# If a zle region is active (set with Ctrl+Space), wrap it instead
+# Code is AI generated
+wrap-command-subst() {
+	if (( REGION_ACTIVE )); then
+		local start=$(( MARK < CURSOR ? MARK : CURSOR ))
+		local end=$(( MARK < CURSOR ? CURSOR : MARK ))
+		BUFFER="${BUFFER[1,start]}\$(${BUFFER[start+1,end]})${BUFFER[end+1,-1]}"
+		CURSOR=$(( end + 3 ))	# Right after the closing parenthesis
+		REGION_ACTIVE=0
+	else
+		LBUFFER+='$('
+		RBUFFER=")$RBUFFER"
+	fi
+}
+zle -N wrap-command-subst
+bindkey '^B^E' wrap-command-subst # Ctrl+B, Ctrl+E (E for "Evaluate")
 
 # Alt+Up to go to parent directory
 # Source: https://wiki.archlinux.org/title/Zsh#File_manager_key_binds
@@ -119,7 +199,7 @@ cdParentKey() {
 	zle reset-prompt
 }
 zle -N cdParentKey
-bindkey '^[[1;3A' cdParentKey
+bindkey '^[[1;3A' cdParentKey # Alt+Up
 
 # Exit when Crtl+D is pressed, even when line is filled
 # Source: https://wiki.archlinux.org/title/Zsh#Shortcut_to_exit_shell_on_partial_command_line
