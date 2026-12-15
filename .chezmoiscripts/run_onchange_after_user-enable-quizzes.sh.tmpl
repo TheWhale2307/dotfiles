@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+{{ if (or (eq .chezmoi.osRelease.id "arch") (and (hasKey .chezmoi.osRelease "idLike") (eq .chezmoi.osRelease.idLike "arch"))) -}}
+# Enable only on personal systems
+systemctl --user daemon-reload
+systemctl --user enable daily-minecraftle.timer
+systemctl --user enable weekend-geoquiz.timer
+{{ end -}}

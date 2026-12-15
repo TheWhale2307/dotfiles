@@ -1,0 +1,7 @@
+[Unit]
+Description=Open Minecraftle
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/xdg-open https://minecraftle.zachmanson.com/

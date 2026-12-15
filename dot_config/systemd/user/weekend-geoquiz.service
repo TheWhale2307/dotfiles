@@ -1,0 +1,10 @@
+[Unit]
+Description=Open geography quizzes
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+# Skip catch-up runs that land on a weekday
+ExecCondition=/bin/sh -c '[ "$$(date +%%u)" -ge 6 ]'
+ExecStart=/usr/bin/xdg-open https://geographie-quiz.de/quiz/europa-laender/8
+ExecStart=/usr/bin/xdg-open https://geographie-quiz.de/quiz/usa-bundesstaaten/1

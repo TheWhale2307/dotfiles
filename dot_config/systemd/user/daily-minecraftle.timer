@@ -1,0 +1,11 @@
+[Unit]
+Description=Open Minecraftle once per day
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Timer]
+OnCalendar=*-*-* 04:00:00
+Persistent=true
+
+[Install]
+WantedBy=graphical-session.target

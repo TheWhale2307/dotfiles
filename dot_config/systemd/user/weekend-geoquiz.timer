@@ -1,0 +1,11 @@
+[Unit]
+Description=Open geography quizzes once per weekend
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Timer]
+OnCalendar=Sat *-*-* 04:00:00
+Persistent=true
+
+[Install]
+WantedBy=graphical-session.target
