@@ -18,6 +18,7 @@ packages:
     - 'gping'
     - 'kitty'
     - 'lolcat'
+    - 'luciole'
     - 'nano-syntax-highlighting'
     - 'nano'
     - 'ncdu'

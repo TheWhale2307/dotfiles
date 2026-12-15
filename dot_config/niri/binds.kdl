@@ -28,10 +28,10 @@ binds {
 
     // Binds for running programs
     Mod+T hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
-    Mod+E hotkey-overlay-title="Open File Manager: dolphin" { spawn "dolphin"; }
+    Mod+E hotkey-overlay-title="Open File Manager: luciole" { spawn "luciole"; }
     Mod+Space hotkey-overlay-title="Run an Application: wofi" { spawn "wofi" "--show" "drun"; }
     // Loop through all browser evironment and launch the first one that is installed
-    Mod+B { spawn-sh r#"for b in "$BROWSER" "$BROWSER2"; do command -v "$b" >/home/felix/test && exec "$b"; done "#; }
+    Mod+B { spawn-sh r#"for b in "$BROWSER" "$BROWSER2"; do command -v "$b" && exec "$b"; done "#; }
     Mod+C { spawn "qalculate-gtk"; }
 
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
