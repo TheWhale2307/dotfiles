@@ -6,3 +6,17 @@ encryption = "age"
 [git]
     autoCommit = false
     autoPush = false
+
+{{ $osID := "" -}}
+{{- if (hasKey .chezmoi.osRelease "idLike") -}}
+{{-     $osID = index .chezmoi.osRelease "idLike" -}}
+{{- else if (hasKey .chezmoi.osRelease "id") -}}
+{{-     $osID = index .chezmoi.osRelease "id" -}}
+{{- else -}}
+{{-     $osID = promptString "Which osRelease (distribution)" -}}
+{{- end -}}
+
+[data]
+    osID = {{ $osID | quote}}
+    rootAccess = {{ promptBool "Do you have root access" true}}
+    quiz = {{ promptBool "Enable quizzes on this machine" false}}
