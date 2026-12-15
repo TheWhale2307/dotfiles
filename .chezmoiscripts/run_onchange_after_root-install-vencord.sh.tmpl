@@ -1,10 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Re-run when the Vencord folder changes:
-{{- range glob (joinPath .chezmoi.sourceDir "Scripts/Root/Vencord/*") }}
-# {{ base . }}: {{ include . | sha256sum }}
-{{- end }}
+# Re-run when the Vencord script changes:
+# vencord.sh: {{ include (joinPath .chezmoi.sourceDir "Scripts/Root/Vencord/vencord.sh") | sha256sum }}
 
 src="{{ .chezmoi.sourceDir }}/Scripts/Root/Vencord"
 
