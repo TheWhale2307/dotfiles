@@ -6,6 +6,7 @@ input {
     keyboard {
         xkb {
             layout "de"
+            variant "nodeadkeys"
         }
         repeat-delay 250
         repeat-rate 30
