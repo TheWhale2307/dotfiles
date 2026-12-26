@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -eu
 
+# Re-run when the private key changes anywhere:
+# chezmoi-key.txt.age: {{ include (joinPath .chezmoi.sourceDir "dot_ssh/chezmoi-key.txt.age") | sha256sum }}
+# chezmoi-key.txt: {{ if stat (joinPath .chezmoi.destDir ".ssh/chezmoi-key.txt") }}{{ include (joinPath .chezmoi.destDir ".ssh/chezmoi-key.txt") | sha256sum }}{{ else }}missing{{ end }}
+
 key="$HOME/.ssh/chezmoi-key.txt"
 
 echo "[chezmoi] Decrypting chezmoi decryption key..."
