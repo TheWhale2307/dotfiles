@@ -4,6 +4,7 @@ set -euo pipefail
 # Re-run when the Vencord script changes:
 # vencord.sh: {{ include (joinPath .chezmoi.sourceDir "Scripts/Root/Vencord/vencord.sh") | sha256sum }}
 
+{{ if and (eq .osID "arch") (.rootAccess)  -}}
 src="{{ .chezmoi.sourceDir }}/Scripts/Root/Vencord"
 
 echo "[chezmoi] Installing Vencord pacman hook..."
@@ -25,3 +26,4 @@ Description = Running Vencord installer after Discord update
 When = PostTransaction
 Exec = /usr/local/bin/Vencord/vencord.sh
 EOF
+{{ end -}}
