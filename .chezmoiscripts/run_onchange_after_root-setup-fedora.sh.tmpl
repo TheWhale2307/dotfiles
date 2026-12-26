@@ -3,7 +3,9 @@ set -euo pipefail
 
 {{ if and (eq .osID "fedora") (.rootAccess) -}}
 
-echo "[chezmoi] Configuring Fedora with dnf defaultyes, ufw, and pq-ssh..."
+echo "[chezmoi] Configuring Fedora with zsh, dnf defaultyes, ufw, and pq-ssh..."
+
+sudo chsh -s /bin/zsh felix
 
 # Change dnf's default answer to yes
 DNF_FILE="/etc/dnf/dnf.conf"
