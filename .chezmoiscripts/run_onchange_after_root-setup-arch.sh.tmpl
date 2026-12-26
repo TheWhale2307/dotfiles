@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+{{ if and (eq .osID "arch") (.rootAccess) -}}
+
+echo "[chezmoi] Configuring Arch with..."
+
+{{ end -}}
