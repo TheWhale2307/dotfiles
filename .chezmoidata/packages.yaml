@@ -58,7 +58,7 @@ packages:
       - 'powertop'
       - 'python'
       - 'remove-retired-packages'
-      - 'ripgrep-all'
+      - 'ripgrep'
       - 'rsync'
       - 'rust'
       - 'stress'
