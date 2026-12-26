@@ -60,6 +60,7 @@ packages:
       - 'rsync'
       - 'rust'
       - 'stress'
+      - 'ufw'
       - 'unzip'
       - 'zoxide'
       - 'zsh'

@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+{{ if and (eq .osID "fedora") (.rootAccess) -}}
+
+echo "[chezmoi] Configuring Fedora with dnf defaultyes, ufw, and pq-ssh..."
+
+# Change dnf's default answer to yes
+DNF_FILE="/etc/dnf/dnf.conf"
+
+if ! grep -q '^defaultyes=True$' "$DNF_FILE"; then
+    sudo sed -i '/^\[main\]$/a defaultyes=True' "$DNF_FILE"
+fi
+
+# Configure ufw with a basic setup.
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow ssh
+sudo systemctl enable --now ufw
+sudo ufw enable
+sudo ufw status verbose
+
+# Enforce using only the post-quantum hybrid algorithms mentioned below
+if [[ ! -f /etc/ssh/ssh_host_mldsa44_ed25519_key ]]; then
+    sudo ssh-keygen -N "" -t mldsa44-ed25519 -f /etc/ssh/ssh_host_mldsa44_ed25519_key
+fi
+
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+
+cat > "$tmp" <<'EOF'
+# Post-quantum hybrid key exchange only
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512
+
+# Post-quantum host authentication only
+HostKey /etc/ssh/ssh_host_mldsa44_ed25519_key
+HostKeyAlgorithms ssh-mldsa44-ed25519
+
+# Post-quantum user authentication only
+PubkeyAcceptedAlgorithms ssh-mldsa44-ed25519
+
+# Key-based authentication only
+PubkeyAuthentication yes
+AuthenticationMethods publickey
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no
+EOF
+
+if ! sudo cmp -s "$tmp" /etc/ssh/sshd_config.d/30-post-quantum.conf; then
+    sudo install -m 600 "$tmp" /etc/ssh/sshd_config.d/30-post-quantum.conf
+    sudo sshd -t && sudo systemctl reload sshd
+fi
+{{ end -}}
