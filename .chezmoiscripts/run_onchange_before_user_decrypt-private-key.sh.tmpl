@@ -13,7 +13,6 @@ if [ ! -f "$key" ]; then
     install -d -m 700 "$HOME/.ssh"
     (
         umask 077
-        chezmoi age decrypt --output "$key" \
-            --passphrase "{{ .chezmoi.sourceDir }}/dot_ssh/chezmoi-key.txt.age"
+        chezmoi age decrypt --output "$key" --passphrase {{ joinPath .chezmoi.sourceDir "dot_ssh/chezmoi-key.txt.age" | quote }}
     )
 fi

@@ -4,7 +4,7 @@ set -euo pipefail
 # Re-run when autoaspm.py changes:
 # autoaspm.py: {{ include (joinPath .chezmoi.sourceDir "Scripts/Root/autoaspm.py") | sha256sum }}
 
-src="{{ .chezmoi.sourceDir }}/Scripts/Root/autoaspm.py"
+src={{ joinPath .chezmoi.sourceDir "Scripts/Root/autoaspm.py" | quote }}
 
 echo "[chezmoi] Installing autoaspm.py and powertop service..."
 

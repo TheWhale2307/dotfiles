@@ -5,7 +5,7 @@ set -euo pipefail
 # vencord.sh: {{ include (joinPath .chezmoi.sourceDir "Scripts/Root/Vencord/vencord.sh") | sha256sum }}
 
 {{ if and (eq .osID "arch") (.rootAccess)  -}}
-src="{{ .chezmoi.sourceDir }}/Scripts/Root/Vencord"
+src={{ joinPath .chezmoi.sourceDir "Scripts/Root/Vencord" | quote }}
 
 echo "[chezmoi] Installing Vencord pacman hook..."
 

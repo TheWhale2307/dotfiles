@@ -6,8 +6,8 @@ set -euo pipefail
 
 echo "[chezmoi] Installing authorized_keys file..."
 
-SOURCE="{{ .chezmoi.sourceDir }}/dot_ssh/encrypted_private_authorized_keys.age"
-TARGET="{{ .chezmoi.destDir }}/.ssh/authorized_keys"
+SOURCE={{ joinPath .chezmoi.sourceDir "dot_ssh/encrypted_private_authorized_keys.age" | quote }}
+TARGET={{ joinPath .chezmoi.destDir ".ssh/authorized_keys" | quote }}
 
 TMPFILE=$(mktemp)
 trap 'rm -f "$TMPFILE"' EXIT
